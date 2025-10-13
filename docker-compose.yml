@@ -298,27 +298,6 @@ services:
     profiles: ["sim_robot1", "racing"]
 
   #==============================================================================
-  # MAP SERVICES
-  #==============================================================================
-  map_server:
-    <<: *package-base
-    build:
-      <<: *build-auna
-      args:
-        - PACKAGE_NAMES=${NAV2_PACKAGES}
-    image: map_server:latest
-    container_name: map_server
-    command:
-      [
-        "ros2",
-        "launch",
-        "auna_nav2",
-        "map_server.launch.py",
-        "map_name:=${MAP_NAME}",
-      ]
-    profiles: ["sim"]
-
-  #==============================================================================
   # DEVELOPMENT SERVICES
   #==============================================================================
   development:
