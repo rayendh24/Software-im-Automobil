@@ -1,93 +1,192 @@
-# Fachprojekt
+# AuNa: Autonomous Navigation Racing Simulator
 
+[![License](https://img.shields.io/badge/License-See%20Packages-blue.svg)](packages/)
+[![ROS2](https://img.shields.io/badge/ROS2-Humble-blue)](https://docs.ros.org/en/humble/)
+[![Docker](https://img.shields.io/badge/docker compose-blue)](https://docs.docker.com/compose/)
 
+An educational ROS2-based framework for teaching autonomous navigation and robot racing. This system provides a hands-on learning environment where students can learn ROS2 fundamentals, navigation algorithms, and autonomous racing techniques using simulated robots. The system uses Docker Compose for easy deployment and provides Gazebo simulation with RViz visualization.
 
-## Getting started
+![Gazebo Simulation](media/gazeboSimulation.gif)
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+## 🚀 Key Features
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+- **Educational Focus**: Designed for teaching ROS2 and autonomous navigation concepts
+- **Single Robot Racing**: Learn autonomous racing and navigation algorithms
+- **Docker-based Deployment**: Simple containerized deployment - no manual installation required
+- **Real-time Visualization**: Gazebo 3D simulation with RViz integration
 
-## Add your files
+## 🛠️ Installation
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+**Prerequisites**: Docker with docker compose support
 
+1. **Clone the repository**:
+   ```bash
+   git clone https://github.com/HarunTeper/AuNa.git
+   cd AuNa
+   ```
+
+## 🚀 Usage
+
+### Running Simulations
+
+The only supported method is through Docker Compose. You only need to specify the world name:
+
+```bash
+# Default world (racetrack_decorated)
+docker compose --profile racing up
+
+# Specify custom world
+WORLD_NAME=arena docker compose --profile racing up
 ```
-cd existing_repo
-git remote add origin https://ls14-scm.cs.tu-dortmund.de/fachprojekt-sia-wise2526/fachprojekt.git
-git branch -M main
-git push -uf origin main
-```
 
-## Integrate with your tools
+### Available Worlds
 
-- [ ] [Set up project integrations](https://ls14-scm.cs.tu-dortmund.de/fachprojekt-sia-wise2526/fachprojekt/-/settings/integrations)
+- `racetrack_decorated` - Racing track environment (default)
 
-## Collaborate with your team
+After launching, **Gazebo** and **RViz** windows will start automatically.
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+## 🎮 RViz Configuration
 
-## Test and Deploy
+Once the simulation starts, you'll see both **Gazebo** (simulation) and **RViz** (visualization) windows.
 
-Use the built-in continuous integration in GitLab.
+### Setting Up Robot Namespace in RViz
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+1. **Enter the namespace** in RViz:
+   - Format: `robot1` (currently supports single robot)
 
-***
+2. **Select input source** after entering the namespace:
+   - **Default**: `off` (no autonomous control)
+   - **Available sources**:
+     - `teleop` - Manual keyboard control  
 
-# Editing this README
+### Control Mode Selection
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+- Use `teleop` for manual control practice
 
-## Suggestions for a good README
+### Example Usage Flow
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+1. Start simulation:
 
-## Name
-Choose a self-explaining name for your project.
+   ```bash
+   docker compose --profile racing up
+   ```
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+2. In RViz window:
+   - Enter namespace: `robot1`
+   - Select input source: `teleop` (for manual racing)
+   
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+## 🐛 Troubleshooting
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+### Common Issues
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+1. **Docker containers fail to start**:
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+   ```bash
+   # Check Docker daemon
+   sudo systemctl status docker
+   
+   # Rebuild containers
+   docker compose build --no-cache
+   ```
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+2. **Gazebo crashes or has poor performance**:
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+   ```bash
+   # Check GPU drivers (for NVIDIA GPUs)
+   nvidia-smi
+   
+   # Reduce graphics quality in Gazebo settings
+   # Or disable GPU acceleration: LIBGL_ALWAYS_SOFTWARE=1
+   ```
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+3. **RViz namespace not working**:
+   - Ensure you enter the exact namespace format: `robot1`
+   - Check that the robot containers are running: `docker compose ps`
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+4. **Input source changes not taking effect**:
+   - Wait a few seconds after selecting the input source
+   - Check the robot's status in the control panel interface
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+## 📁 Package Overview
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+The framework consists of several ROS2 packages organized by functionality:
 
-## License
-For open source projects, say how it is licensed.
+### Core Simulation & Control
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+- **`auna_gazebo`** - Gazebo simulation environment and robot models
+- **`auna_control`** - Input source selection and command multiplexing
+- **`auna_ground_truth`** - Ground truth localization from simulation
+
+### Localization & Transforms
+
+- **`auna_ekf`** - Extended Kalman Filter for sensor fusion
+- **`auna_tf`** - Transform frame management and broadcasting
+
+### Messaging
+
+- **`auna_msgs`** - Custom ROS2 message and service definitions
+
+### User Interface & Control
+
+- **`auna_teleoperation`** - Manual keyboard control
+
+### Utilities & Templates
+
+- **`auna_common`** - Shared utilities and helper functions
+- **`auna_template`** - Template package for new development
+
+## 🤝 Contributing
+
+### Development with GitHub Copilot
+
+This repository includes comprehensive GitHub Copilot instructions to help you develop more effectively. See [`.github/copilot-instructions.md`](.github/copilot-instructions.md) for:
+
+- Project-specific coding patterns and conventions
+- ROS2 development guidelines
+- Multi-robot system considerations
+- Package-specific development tips
+
+### General Contributing Guidelines
+
+1. **Fork the repository**
+2. **Create a feature branch**:
+
+   ```bash
+   git checkout -b feature/my-new-feature
+   ```
+
+3. **Make changes and commit**:
+
+   ```bash
+   git commit -am 'Add some feature'
+   ```
+
+4. **Push to the branch**:
+
+   ```bash
+   git push origin feature/my-new-feature
+   ```
+
+5. **Create a Pull Request**
+
+## 📄 License
+
+This project's licensing is under development. Please refer to individual package licenses for specific components and check with the maintainers for usage permissions.
+
+## 🙏 Acknowledgments
+
+- **ROS2 Community**: For the robust robotics framework
+- **Navigation2 Team**: For the navigation stack
+- **Gazebo Team**: For the simulation environment
+- **Contributors**: All researchers and developers who contributed to this project
+
+## 📞 Support
+
+- **Issues**: [GitHub Issues](https://github.com/HarunTeper/AuNa/issues)
+- **Discussions**: [GitHub Discussions](https://github.com/HarunTeper/AuNa/discussions)
+- **Email**: <harun.teper@tu-dortmund.de>
+
+---
+
+**Happy Autonomous Navigation!** 🚗🤖
