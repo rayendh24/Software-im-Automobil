@@ -32,7 +32,7 @@ x-package-base: &package-base
     <<: *build-auna
   volumes:
     - ./packages/src:/home/ubuntu/workspace/packages/src:cached
-    - ./auna_common:/home/ubuntu/workspace/auna_common:ro
+    - ./auna_common:/home/ubuntu/workspace/auna_common:rw
     - /var/run/lttng:/var/run/lttng:rw
 
 x-physical-base: &physical-base
@@ -43,7 +43,7 @@ x-physical-base: &physical-base
     # Packages
     - ./packages/src:/home/ubuntu/workspace/packages/src:cached
     # Common data
-    - ./auna_common:/home/ubuntu/workspace/auna_common:ro
+    - ./auna_common:/home/ubuntu/workspace/auna_common:rw
     # IO
     - /dev:/dev
     # Tracing
@@ -57,7 +57,7 @@ x-gui-base: &gui-base
     # Packages
     - ./packages/src:/home/ubuntu/workspace/packages/src:cached
     # Common data
-    - ./auna_common:/home/ubuntu/workspace/auna_common:ro
+    - ./auna_common:/home/ubuntu/workspace/auna_common:rw
     # GUI
     - /tmp/.X11-unix:/tmp/.X11-unix:rw
     - ${XDG_RUNTIME_DIR}:/tmp/runtime-ubuntu:rw
