@@ -21,12 +21,16 @@
 
 import os
 from launch import LaunchDescription
-from launch_ros.actions import Node
-from launch.actions import DeclareLaunchArgument
+from launch_ros.actions import Node, PushRosNamespace
+from launch.actions import DeclareLaunchArgument, GroupAction
 from launch.substitutions import LaunchConfiguration
 
 
 def generate_launch_description():
+    # Get robot index from environment variable or use default
+    robot_index = os.environ.get('ROBOT_INDEX', '0')
+    namespace = f'robot{robot_index}'
+
     # Declare use_sim_time argument
     use_sim_time_arg = DeclareLaunchArgument(
         'use_sim_time',
@@ -44,14 +48,24 @@ def generate_launch_description():
         'control_panel.rviz'
     )
 
-    return LaunchDescription([
-        use_sim_time_arg,
+    # Group action with namespace
+    rviz_group = GroupAction([
+        PushRosNamespace(namespace),
         Node(
             package='rviz2',
             executable='rviz2',
             name='rviz2',
             arguments=['-d', rviz_config_file],
             output='screen',
-            parameters=[{'use_sim_time': use_sim_time}]
+            parameters=[{'use_sim_time': use_sim_time}],
+            remappings=[
+                ('/tf', 'tf'),
+                ('/tf_static', 'tf_static')
+            ]
         )
+    ])
+
+    return LaunchDescription([
+        use_sim_time_arg,
+        rviz_group
     ])
