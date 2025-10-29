@@ -277,27 +277,6 @@ services:
     profiles: ["sim_robot1", "racing"]
 
   #==============================================================================
-  # EKF LOCALIZATION SERVICES
-  #==============================================================================
-  ekf_localization_sim:
-    <<: *package-base
-    build:
-      <<: *build-auna
-      args:
-        - PACKAGE_NAMES=${EKF_PACKAGES}
-    image: ekf_localization:latest
-    container_name: ekf_localization
-    command: ["ros2", "launch", "auna_ekf", "ekf_sim.launch.py"]
-    profiles: ["ekf_localization"]
-
-  ekf_localization_sim_robot1:
-    extends: ekf_localization_sim
-    container_name: ekf_localization_robot1
-    environment:
-      - ROBOT_INDEX=1
-    profiles: ["sim_robot1", "racing"]
-
-  #==============================================================================
   # DEVELOPMENT SERVICES
   #==============================================================================
   development:
