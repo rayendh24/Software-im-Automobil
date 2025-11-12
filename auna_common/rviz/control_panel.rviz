@@ -7,7 +7,7 @@ Panels:
         - /Global Options1
         - /Status1
       Splitter Ratio: 0.5
-    Tree Height: 70
+    Tree Height: 124
   - Class: rviz_common/Views
     Expanded:
       - /Current View1
@@ -15,6 +15,7 @@ Panels:
     Splitter Ratio: 0.5
   - Class: auna_control/ControlPanel
     Name: ControlPanel
+    namespace: robot1
 Visualization Manager:
   Class: ""
   Displays:
@@ -41,9 +42,37 @@ Visualization Manager:
       Frame Timeout: 15
       Frames:
         All Enabled: true
+        base_link:
+          Value: true
+        camera:
+          Value: true
+        chassis:
+          Value: true
         gazebo_world:
           Value: true
-        map:
+        gps_link:
+          Value: true
+        ground_truth_base_link:
+          Value: true
+        imu_link:
+          Value: true
+        laser:
+          Value: true
+        left_steering:
+          Value: true
+        left_wheel_back:
+          Value: true
+        left_wheel_front:
+          Value: true
+        odom:
+          Value: true
+        right_steering:
+          Value: true
+        right_wheel_back:
+          Value: true
+        right_wheel_front:
+          Value: true
+        steering_wheel:
           Value: true
       Marker Scale: 1
       Name: TF
@@ -52,7 +81,7 @@ Visualization Manager:
       Show Names: true
       Tree:
         gazebo_world:
-          map:
+          ground_truth_base_link:
             {}
       Update Interval: 0
       Value: true
@@ -74,7 +103,7 @@ Visualization Manager:
   Views:
     Current:
       Class: rviz_default_plugins/Orbit
-      Distance: 5
+      Distance: 5.599999904632568
       Enable Stereo Rendering:
         Stereo Eye Separation: 0.05999999865889549
         Stereo Focal Distance: 1
@@ -89,22 +118,22 @@ Visualization Manager:
       Invert Z Axis: false
       Name: Current View
       Near Clip Distance: 0.009999999776482582
-      Pitch: 0.785398006439209
+      Pitch: 1.1053977012634277
       Target Frame: <Fixed Frame>
       Value: Orbit (rviz)
-      Yaw: 0.785398006439209
+      Yaw: 0.1253981739282608
     Saved: ~
 Window Geometry:
   ControlPanel:
     collapsed: false
   Displays:
     collapsed: false
-  Height: 788
+  Height: 975
   Hide Left Dock: false
   Hide Right Dock: false
-  QMainWindow State: 000000ff00000000fd00000001000000000000019b000002befc0200000003fb000000100044006900730070006c006100790073010000003b000000c7000000c700fffffffb0000000a005600690065007700730100000108000000a0000000a000fffffffb000000180043006f006e00740072006f006c00500061006e0065006c01000001ae0000014b0000014b00ffffff0000011b000002be00000004000000040000000800000008fc0000000100000002000000010000000a0054006f006f006c00730100000000ffffffff0000000000000000
+  QMainWindow State: 000000ff00000000fd00000001000000000000019b00000379fc0200000003fb000000100044006900730070006c006100790073010000003b000000fd000000c700fffffffb0000000a00560069006500770073010000013e000000cb000000a000fffffffb000000180043006f006e00740072006f006c00500061006e0065006c010000020f000001a50000014b00ffffff000002130000037900000004000000040000000800000008fc0000000100000002000000010000000a0054006f006f006c00730100000000ffffffff0000000000000000
   Views:
     collapsed: false
-  Width: 700
-  X: 2040
-  Y: 77
+  Width: 948
+  X: 338
+  Y: -32
