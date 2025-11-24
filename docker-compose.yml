@@ -377,11 +377,11 @@ services:
     container_name: aeb_robot1
     environment:
       - ROBOT_INDEX=1
-    profiles: [ "sim_robot1", "racing" ]
+    profiles: [ "aeb" ]
 
   aeb_robot2:
     extends: aeb
     container_name: aeb_robot2
     environment:
       - ROBOT_INDEX=2
-    profiles: [ "sim_robot2", "racing" ]
+    profiles: [ "aeb" ]
