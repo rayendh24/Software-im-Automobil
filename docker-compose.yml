@@ -358,18 +358,3 @@ services:
     container_name: rqt_graph
     command: [ "ros2", "run", "rqt_graph", "rqt_graph" ]
     profiles: [ "rqt_graph" ]
-  #==============================================================================
-  # WALL FOLLOWING SERVICE
-  #==============================================================================
-  wall_follower:
-    <<: *package-base
-    build:
-      <<: *build-auna
-      args:
-        - PACKAGE_NAMES=fp_wallfollowing
-    image: wall_follower:latest
-    container_name: wall_follower
-    command: [ "ros2", "launch", "fp_wallfollowing", "wallfollowing.launch.py" ]
-    environment:
-      - ROBOT_INDEX=1
-    profiles: [ "wall_follower", "racing" ]
