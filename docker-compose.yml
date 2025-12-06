@@ -358,3 +358,30 @@ services:
     container_name: rqt_graph
     command: [ "ros2", "run", "rqt_graph", "rqt_graph" ]
     profiles: [ "rqt_graph" ]
+  #==============================================================================
+  # AEB SERVICES
+  #==============================================================================
+  aeb:
+    <<: *package-base
+    build:
+      <<: *build-auna
+      args:
+        - PACKAGE_NAMES=auna_aeb
+    image: aeb:latest
+    container_name: aeb
+    command: [ "ros2", "launch", "auna_aeb", "aeb.launch.py" ]
+    profiles: [ "aeb" ]
+
+  aeb_robot1:
+    extends: aeb
+    container_name: aeb_robot1
+    environment:
+      - ROBOT_INDEX=1
+    profiles: [ "aeb" ]
+
+  aeb_robot2:
+    extends: aeb
+    container_name: aeb_robot2
+    environment:
+      - ROBOT_INDEX=2
+    profiles: [ "aeb" ]

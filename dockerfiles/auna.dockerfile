@@ -104,23 +104,56 @@ USER ubuntu
 # Update rosdep database
 RUN sudo apt-get update && rosdep update
 
-# Install ROS dependencies
-RUN if [ -d "/tmp/packages" ]; then \
-    echo "Installing ROS dependencies..."; \
+# Install ROS dependencies for specified packages only
+RUN if [ -d "/tmp/packages" ] && [ -n "${PACKAGE_NAMES}" ]; then \
+    echo "Installing ROS dependencies for packages: ${PACKAGE_NAMES}"; \
+    for pkg in ${PACKAGE_NAMES}; do \
+    find /tmp/packages/src -type d -name "$pkg" | while read pkg_dir; do \
+    if [ -f "$pkg_dir/package.xml" ]; then \
+    echo "Installing dependencies for: $pkg"; \
+    rosdep install --from-paths "$pkg_dir" --ignore-src -r -y \
+    || echo "Warning: Some rosdep installations failed for $pkg"; \
+    fi; \
+    done; \
+    done; \
+    elif [ -d "/tmp/packages" ]; then \
+    echo "No packages specified, installing all ROS dependencies..."; \
     rosdep install --from-paths /tmp/packages --ignore-src -r -y \
     || echo "Warning: Some rosdep installations failed"; \
     fi
 
-# Install Python dependencies
-RUN if [ -d "/tmp/packages" ]; then \
-    echo "Installing Python requirements..."; \
+# Install Python dependencies for specified packages only
+RUN if [ -d "/tmp/packages" ] && [ -n "${PACKAGE_NAMES}" ]; then \
+    echo "Installing Python requirements for packages: ${PACKAGE_NAMES}"; \
+    for pkg in ${PACKAGE_NAMES}; do \
+    find /tmp/packages/src -type d -name "$pkg" | while read pkg_dir; do \
+    if [ -f "$pkg_dir/requirements.txt" ]; then \
+    echo "Installing requirements for: $pkg"; \
+    pip install --no-cache-dir -r "$pkg_dir/requirements.txt" \
+    || echo "Warning: pip install failed for $pkg"; \
+    fi; \
+    done; \
+    done; \
+    elif [ -d "/tmp/packages" ]; then \
+    echo "No packages specified, installing all Python requirements..."; \
     find /tmp/packages -name "requirements.txt" -exec pip install --no-cache-dir -r {} \; \
     || echo "Warning: Some pip installations failed"; \
     fi
 
-# Install Python packages (editable installs)
-RUN if [ -d "/tmp/packages" ]; then \
-    echo "Installing Python packages..."; \
+# Install Python packages (editable installs) for specified packages only
+RUN if [ -d "/tmp/packages" ] && [ -n "${PACKAGE_NAMES}" ]; then \
+    echo "Installing Python packages for: ${PACKAGE_NAMES}"; \
+    for pkg in ${PACKAGE_NAMES}; do \
+    find /tmp/packages/src -type d -name "$pkg" | while read pkg_dir; do \
+    if [ -f "$pkg_dir/pyproject.toml" ]; then \
+    echo "Installing package: $pkg"; \
+    pip install --no-cache-dir -e "$pkg_dir" \
+    || echo "Warning: pip install failed for $pkg"; \
+    fi; \
+    done; \
+    done; \
+    elif [ -d "/tmp/packages" ]; then \
+    echo "No packages specified, installing all Python packages..."; \
     find /tmp/packages -name "pyproject.toml" -exec dirname {} \; | while read dir; do \
     pip install --no-cache-dir -e "$dir" || echo "Warning: pip install failed for $dir"; \
     done; \
