@@ -385,3 +385,18 @@ services:
     environment:
       - ROBOT_INDEX=2
     profiles: [ "aeb" ]
+  #==============================================================================
+  # WALL FOLLOWING SERVICE
+  #==============================================================================
+  wall_follower:
+    <<: *package-base
+    build:
+      <<: *build-auna
+      args:
+        - PACKAGE_NAMES=fp_wallfollowing
+    image: wall_follower:latest
+    container_name: wall_follower
+    command: [ "ros2", "launch", "fp_wallfollowing", "wallfollowing.launch.py" ]
+    environment:
+      - ROBOT_INDEX=1
+    profiles: [ "wall_follower", "racing" ]
