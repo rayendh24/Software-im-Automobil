@@ -400,3 +400,19 @@ services:
     environment:
       - ROBOT_INDEX=1
     profiles: [ "wall_follower", "racing" ]
+
+  #==============================================================================
+  # fp slam SERVICE
+  #==============================================================================
+  fp_slam:
+    <<: *package-base
+    build:
+      <<: *build-auna
+      args:
+        - PACKAGE_NAMES=fp_slam
+    image: fp_slam:latest
+    container_name: fp_slam
+    command: [ "ros2", "launch", "fp_slam", "slam_launch.py" ]
+    environment:
+      - ROBOT_INDEX=1
+    profiles: [ "sim_robot1", "racing" ]
