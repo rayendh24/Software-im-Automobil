@@ -399,8 +399,7 @@ services:
     command: [ "ros2", "launch", "fp_wallfollowing", "wallfollowing.launch.py" ]
     environment:
       - ROBOT_INDEX=1
-    profiles: [ "wall_follower", "racing" ]
-
+    profiles: [ "wall_follower" ]
   #==============================================================================
   # fp slam SERVICE
   #==============================================================================
