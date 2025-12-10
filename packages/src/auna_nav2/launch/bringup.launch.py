@@ -90,7 +90,7 @@ def generate_launch_description():
         description='Enable Localization')
 
     declare_enable_navigation_cmd = DeclareLaunchArgument(
-        'enable_navigation', default_value='true',
+        'enable_navigation', default_value='false',
         description='Enable Navigation')
 
     # Specify the actions
