@@ -11,23 +11,24 @@ def generate_launch_description():
 
     return LaunchDescription([
 
-        # declare config parameter
+
         DeclareLaunchArgument(
             'config_file',
             default_value=get_package_share_directory('fp_slam') + '/config/slam.yaml'
         ),
 
-        # REQUIRED BY EXERCISE
         PushRosNamespace('robot1'),
 
-        # run slam
         Node(
             package='slam_toolbox',
             executable='async_slam_toolbox_node',
             parameters=[config_file],
             remappings=[
                 ('/tf', 'tf'),
-                ('/tf_static', 'tf_static')
+                ('/tf_static', 'tf_static'),
+                ('/map', 'map'),
+                ('/map_metadata', 'map_metadata'),
+                ('/map_updates', 'map_updates')
             ]
         ),
     ])
