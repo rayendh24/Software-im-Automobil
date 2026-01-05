@@ -293,6 +293,56 @@ services:
     profiles: [ "teleop", "manual_control" ]
 
   #==============================================================================
+  # NAVIGATION SERVICES
+  #==============================================================================
+  nav2_stack:
+    <<: *gui-base
+    build:
+      <<: *build-auna
+      args:
+        PACKAGE_NAMES: "${NAV2_PACKAGES} ${CONTROL_PANEL_PACKAGES}"
+    image: nav2_stack:latest
+    container_name: nav2_stack
+    command:
+      [
+        "ros2",
+        "launch",
+        "auna_nav2",
+        "navigation_single_robot.launch.py",
+        "use_sim_time:=true",
+      ]
+    profiles: ["base"]
+
+  nav2_stack_robot1:
+    extends: nav2_stack
+    container_name: nav2_stack_robot1
+    environment:
+      - ROBOT_INDEX=1
+    profiles: ["sim_robot1", "racing"]
+
+  #==============================================================================
+  # NAV2 WAYPOINT PUBLISHER SERVICES
+  #==============================================================================
+  nav2_waypoint_publisher:
+    <<: *package-base
+    build:
+      <<: *build-auna
+      args:
+        PACKAGE_NAMES: ${WAYPOINT_PUBLISHER_PACKAGES}
+    image: nav2_waypoint_publisher:latest
+    container_name: nav2_waypoint_publisher
+    command:
+      ["ros2", "launch", "auna_waypoints", "nav2_waypoint_publisher.launch.py"]
+    profiles: ["nav2_waypoint_publisher"]
+
+  nav2_waypoint_publisher_robot1:
+    extends: nav2_waypoint_publisher
+    container_name: nav2_waypoint_publisher_robot1
+    environment:
+      - ROBOT_INDEX=1
+    profiles: ["sim_robot1", "racing"]
+
+  #==============================================================================
   # DEMO SERVICES
   #==============================================================================
   talker:
