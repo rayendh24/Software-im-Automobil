@@ -399,9 +399,8 @@ services:
     command: [ "ros2", "launch", "fp_wallfollowing", "wallfollowing.launch.py" ]
     environment:
       - ROBOT_INDEX=1
-    profiles: [ "wall_follower" ]
-  #==============================================================================
-  # fp slam SERVICE
+    profiles: [ "wall_follower" ] #==============================================================================
+  # SLAM SERVICE
   #==============================================================================
   slam:
     <<: *package-base
@@ -411,7 +410,5 @@ services:
         - PACKAGE_NAMES=fp_slam
     image: slam:latest
     container_name: slam
-    command: [ "ros2", "launch", "fp_slam", "slam_launch.py" ]
-    environment:
-      - ROBOT_INDEX=1
+    command: [ "ros2", "launch", "fp_slam", "slam_launch.py", "slam_config:=/home/ubuntu/workspace/packages/src/fp_slam/config/slam.yaml", "robot_namespace:=robot1" ]
     profiles: [ "slam" ]

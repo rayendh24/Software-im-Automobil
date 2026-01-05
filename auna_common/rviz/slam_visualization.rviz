@@ -1,17 +1,14 @@
 Panels:
   - Class: rviz_common/Displays
-    Help Height: 0
+    Help Height: 70
     Name: Displays
     Property Tree Widget:
       Expanded:
         - /Global Options1
         - /Status1
         - /Map1
-        - /Map1/Status1
-        - /Map1/Topic1
-        - /Map1/Update Topic1
       Splitter Ratio: 0.5
-    Tree Height: 203
+    Tree Height: 131
   - Class: rviz_common/Views
     Expanded:
       - /Current View1
@@ -68,6 +65,8 @@ Visualization Manager:
           Value: true
         left_wheel_front:
           Value: true
+        map:
+          Value: true
         odom:
           Value: true
         right_steering:
@@ -84,30 +83,31 @@ Visualization Manager:
       Show Axes: true
       Show Names: true
       Tree:
-        base_link:
-          chassis:
-            camera:
-              {}
-            gps_link:
-              {}
-            imu_link:
-              {}
-            laser:
-              {}
-            left_steering:
-              left_wheel_front:
-                {}
-            left_wheel_back:
-              {}
-            right_steering:
-              right_wheel_front:
-                {}
-            right_wheel_back:
-              {}
-            steering_wheel:
-              {}
-        odom:
+        map:
           {}
+        odom:
+          base_link:
+            chassis:
+              camera:
+                {}
+              gps_link:
+                {}
+              imu_link:
+                {}
+              laser:
+                {}
+              left_steering:
+                left_wheel_front:
+                  {}
+              left_wheel_back:
+                {}
+              right_steering:
+                right_wheel_front:
+                  {}
+              right_wheel_back:
+                {}
+              steering_wheel:
+                {}
       Update Interval: 0
       Value: true
     - Alpha: 1
@@ -156,19 +156,19 @@ Visualization Manager:
         Filter size: 10
         History Policy: Keep Last
         Reliability Policy: Reliable
-        Value: /map
+        Value: /robot1/map
       Update Topic:
         Depth: 5
         Durability Policy: Volatile
         History Policy: Keep Last
         Reliability Policy: Reliable
-        Value: /map_updates
+        Value: /robot1/map_updates
       Use Timestamp: false
       Value: true
   Enabled: true
   Global Options:
     Background Color: 48; 48; 48
-    Fixed Frame: base_link
+    Fixed Frame: map
     Frame Rate: 30
   Name: root
   Tools:
@@ -183,7 +183,7 @@ Visualization Manager:
   Views:
     Current:
       Class: rviz_default_plugins/Orbit
-      Distance: 5
+      Distance: 4.956951141357422
       Enable Stereo Rendering:
         Stereo Eye Separation: 0.05999999865889549
         Stereo Focal Distance: 1
@@ -201,19 +201,19 @@ Visualization Manager:
       Pitch: 0.6053981781005859
       Target Frame: <Fixed Frame>
       Value: Orbit (rviz)
-      Yaw: 3.1253979206085205
+      Yaw: 3.1153979301452637
     Saved: ~
 Window Geometry:
   ControlPanel:
     collapsed: false
   Displays:
     collapsed: false
-  Height: 788
+  Height: 999
   Hide Left Dock: false
   Hide Right Dock: false
-  QMainWindow State: 000000ff00000000fd00000001000000000000026c000002befc0200000003fb000000100044006900730070006c006100790073010000003b00000106000000c700fffffffb0000000a005600690065007700730000000108000000a0000000a000fffffffb000000180043006f006e00740072006f006c00500061006e0065006c0100000147000001b20000014b00ffffff000001f0000002be00000004000000040000000800000008fc0000000100000002000000010000000a0054006f006f006c00730100000000ffffffff0000000000000000
+  QMainWindow State: 000000ff00000000fd00000001000000000000019b00000391fc0200000003fb000000100044006900730070006c006100790073010000003b00000104000000c700fffffffb0000000a005600690065007700730100000145000000d1000000a000fffffffb000000180043006f006e00740072006f006c00500061006e0065006c010000021c000001b00000014b00ffffff000005d30000039100000004000000040000000800000008fc0000000100000002000000010000000a0054006f006f006c00730100000000ffffffff0000000000000000
   Views:
     collapsed: false
-  Width: 1122
-  X: 2026
-  Y: 154
+  Width: 1908
+  X: 1920
+  Y: 0
