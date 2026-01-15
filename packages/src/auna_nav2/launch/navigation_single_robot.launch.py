@@ -228,7 +228,7 @@ def generate_launch_description():
     )
     use_enable_navigation_arg = DeclareLaunchArgument(
         name='enable_navigation',
-        default_value='false',
+        default_value='True',
         description='Enable Navigation'
     )
     use_enable_rviz_arg = DeclareLaunchArgument(
