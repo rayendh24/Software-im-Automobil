@@ -6,6 +6,10 @@ cmd_vel_multiplexer_node:
     - type: "TwistStamped"
       name: "wallfollowing"
       topic: "cmd_vel/wallfollowing"
+    - type: "Twist"
+      name: "nav2"
+      topic: "cmd_vel/nav2"
+  
   outputs:
     - type: "Twist"
       name: "twist"
