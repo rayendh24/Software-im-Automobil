@@ -1,10 +1,10 @@
 amcl:
   ros__parameters:
     use_sim_time: True
-    alpha1: 0.5
-    alpha2: 0.1
-    alpha3: 0.1
-    alpha4: 0.1
+    alpha1: 0.25
+    alpha2: 0.25
+    alpha3: 0.25
+    alpha4: 0.25
     alpha5: 0.1
     base_frame_id: "base_link"
     beam_skip_distance: 0.1
@@ -18,11 +18,11 @@ amcl:
     laser_max_range: 100.0
     laser_min_range: -1.0
     laser_model_type: "likelihood_field_prob"
-    max_beams: 60
-    max_particles: 2000
-    min_particles: 500
+    max_beams: 90
+    max_particles: 3000
+    min_particles: 800
     odom_frame_id: "odom"
-    pf_err: 0.05
+    pf_err: 0.02
     pf_z: 0.99
     recovery_alpha_fast: 0.0
     recovery_alpha_slow: 0.0
@@ -32,11 +32,11 @@ amcl:
     sigma_hit: 0.2
     tf_broadcast: true
     transform_tolerance: 1.0
-    update_min_a: 0.2
-    update_min_d: 0.25
-    z_hit: 0.5
+    update_min_a: 0.1
+    update_min_d: 0.15
+    z_hit: 0.7
     z_max: 0.05
-    z_rand: 0.5
+    z_rand: 0.2
     z_short: 0.05
     scan_topic: scan
     set_initial_pose: True
@@ -44,7 +44,6 @@ amcl:
     initial_pose.y: 0.0
     initial_pose.z: 0.0
     initial_pose.yaw: 0.0
-
 bt_navigator:
   ros__parameters:
     use_sim_time: True
@@ -91,15 +90,12 @@ bt_navigator:
     - nav2_planner_selector_bt_node
     - nav2_controller_selector_bt_node
     - nav2_goal_checker_selector_bt_node
-
 bt_navigator_navigate_through_poses_rclcpp_node:
   ros__parameters:
     use_sim_time: True
-
 bt_navigator_navigate_to_pose_rclcpp_node:
   ros__parameters:
     use_sim_time: True
-
 controller_server:
   ros__parameters:
     odom_topic: odom
@@ -162,7 +158,6 @@ controller_server:
       allow_reversing: false
       use_rotate_to_heading: false
       use_cost_regulated_linear_velocity_scaling: false
-
 local_costmap:
   local_costmap:
     ros__parameters:
@@ -185,7 +180,6 @@ local_costmap:
         plugin: "nav2_costmap_2d::StaticLayer"
         map_subscribe_transient_local: True
       always_send_full_costmap: True
-
 global_costmap:
   global_costmap:
     ros__parameters:
@@ -212,13 +206,11 @@ global_costmap:
   global_costmap_rclcpp_node:
     ros__parameters:
       use_sim_time: True
-
 map_server:
   ros__parameters:
     use_sim_time: True
     yaml_filename: "map.yaml"
     save_map_timeout: 5.0
-
 map_saver:
   ros__parameters:
     use_sim_time: True
@@ -226,7 +218,6 @@ map_saver:
     free_thresh_default: 0.25
     occupied_thresh_default: 0.65
     map_subscribe_transient_local: True
-
 planner_server:
   ros__parameters:
     use_sim_time: True
@@ -262,16 +253,12 @@ planner_server:
         w_data: 0.2
         tolerance: 1e-10
         do_refinement: True               # Whether to recursively run the smoother 3 times on the results from prior runs to refine the results further
-
 planner_server_rclcpp_node:
   ros__parameters:
     use_sim_time: True
-
 ## legacy recoveries_server block removed (nav2_recoveries deprecated). Behavior plugins configured below in behavior_server.
-
 slam_toolbox:
   ros__parameters:
-
     # Plugin params
     solver_plugin: solver_plugins::CeresSolver
     ceres_linear_solver: SPARSE_NORMAL_CHOLESKY
@@ -279,21 +266,18 @@ slam_toolbox:
     ceres_trust_strategy: LEVENBERG_MARQUARDT
     ceres_dogleg_type: TRADITIONAL_DOGLEG
     ceres_loss_function: None
-
     # ROS Parameters
     odom_frame: odom
     map_frame: map
     base_frame: base_link
     scan_topic: scan
     mode: mapping #localization
-
     # if you'd like to immediately start continuing a map at a given pose
     # or at the dock, but they are mutually exclusive, if pose is given
     # will use pose
     #map_file_name: test_steve
     # map_start_pose: [0.0, 0.0, 0.0]
     #map_start_at_dock: true
-
     debug_logging: false
     throttle_scans: 1
     transform_publish_period: 0.02 #if 0 never publishes odometry
@@ -305,7 +289,6 @@ slam_toolbox:
     tf_buffer_duration: 30.0
     stack_size_to_use: 40000000 #// program needs a larger stack size to serialize large maps
     enable_interactive_mode: true
-
     # General Parameters
     use_scan_matching: true
     use_scan_barycenter: true
@@ -321,28 +304,23 @@ slam_toolbox:
     loop_match_maximum_variance_coarse: 3.0  
     loop_match_minimum_response_coarse: 0.35    
     loop_match_minimum_response_fine: 0.45
-
     # Correlation Parameters - Correlation Parameters
     correlation_search_space_dimension: 0.5
     correlation_search_space_resolution: 0.01
     correlation_search_space_smear_deviation: 0.1 
-
     # Correlation Parameters - Loop Closure Parameters
     loop_search_space_dimension: 8.0
     loop_search_space_resolution: 0.05
     loop_search_space_smear_deviation: 0.03
-
     # Scan Matcher Parameters
     distance_variance_penalty: 0.5      
     angle_variance_penalty: 1.0    
-
     fine_search_angle_offset: 0.00349     
     coarse_search_angle_offset: 0.349   
     coarse_angle_resolution: 0.0349        
     minimum_angle_penalty: 0.9
     minimum_distance_penalty: 0.5
     use_response_expansion: true
-
 behavior_server:
   ros__parameters:
     costmap_topic: local_costmap/costmap_raw
@@ -365,11 +343,9 @@ behavior_server:
     max_rotational_vel: 1.0
     min_rotational_vel: 0.4
     rotational_acc_lim: 3.2
-
 robot_state_publisher:
   ros__parameters:
     use_sim_time: True
-
 waypoint_follower:
   ros__parameters:
     loop_rate: 20
