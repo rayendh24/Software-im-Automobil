@@ -1,0 +1,13 @@
+/**/nav2_waypoint_publisher:
+  ros__parameters:
+    # Number of waypoints to send in each navigation goal
+    number_of_waypoints: 5
+    # Remaining waypoints threshold before requesting more waypoints
+    waypoint_refresh_threshold: 2
+    # Timer callback period in milliseconds
+    timer_period_ms: 1000
+    # Waypoint array republish period in seconds (for visualization)
+    waypoint_array_publish_period_s: 5
+    # Offset to advance waypoint index after finding nearest waypoint
+    # This prevents including a waypoint that was just passed
+    waypoint_advance_offset: 1
