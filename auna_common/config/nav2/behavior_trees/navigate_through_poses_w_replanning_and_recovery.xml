@@ -1,6 +1,5 @@
-
 <!--
-  This Behavior Tree replans the global path periodically at 1 Hz through an array of poses continuously
+  This Behavior Tree replans the global path periodically at 10 Hz through an array of poses continuously
    and it also has recovery actions specific to planning / control as well as general system issues.
 -->
 
@@ -11,7 +10,7 @@
         <RateController hz="10">
           <RecoveryNode number_of_retries="5" name="ComputePathThroughPoses">
             <ReactiveSequence>
-              <RemovePassedGoals input_goals="{goals}" output_goals="{goals}" global_frame="map" robot_base_frame="$(NAMESPACE_FRAME)$base_link" radius="1.0"/>
+              <RemovePassedGoals input_goals="{goals}" output_goals="{goals}" global_frame="map" robot_base_frame="base_link" radius="1.0"/>
               <ComputePathThroughPoses goals="{goals}" path="{path}" planner_id="GridBased"/>
             </ReactiveSequence>
             <ReactiveFallback name="ComputePathThroughPosesRecoveryFallback">
@@ -40,4 +39,3 @@
     </RecoveryNode>
   </BehaviorTree>
 </root>
-

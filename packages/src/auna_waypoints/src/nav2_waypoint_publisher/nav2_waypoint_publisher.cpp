@@ -25,13 +25,38 @@ WaypointPublisher::WaypointPublisher()
   tf_buffer_(this->get_clock()),
   tf_listener_(tf_buffer_)
 {
+  // Declare configurable parameters with defaults
+  this->declare_parameter<int>("number_of_waypoints", 5);
+  this->declare_parameter<int>("waypoint_refresh_threshold", 2);
+  this->declare_parameter<int>("timer_period_ms", 1000);
+  this->declare_parameter<int>("waypoint_array_publish_period_s", 5);
+  this->declare_parameter<int>("waypoint_advance_offset", 1);
+
+  // Get parameter values
+  number_of_waypoints_ = this->get_parameter("number_of_waypoints").as_int();
+  waypoint_refresh_threshold_ =
+    this->get_parameter("waypoint_refresh_threshold").as_int();
+  int timer_period_ms = this->get_parameter("timer_period_ms").as_int();
+  waypoint_array_publish_period_s_ =
+    this->get_parameter("waypoint_array_publish_period_s").as_int();
+  waypoint_advance_offset_ =
+    this->get_parameter("waypoint_advance_offset").as_int();
+
+  RCLCPP_INFO(
+    this->get_logger(),
+    "Parameters: number_of_waypoints=%d, waypoint_refresh_threshold=%d, "
+    "timer_period_ms=%d, waypoint_array_publish_period_s=%d, "
+    "waypoint_advance_offset=%d",
+    number_of_waypoints_, waypoint_refresh_threshold_, timer_period_ms,
+    waypoint_array_publish_period_s_, waypoint_advance_offset_);
+
   // Publisher for the next waypoint being navigated to
   next_waypoint_publisher_ =
     this->create_publisher<geometry_msgs::msg::PoseStamped>(
     "next_waypoint",
     10);
   timer_ = this->create_wall_timer(
-    std::chrono::milliseconds(1000),
+    std::chrono::milliseconds(timer_period_ms),
     [this]() {timer_callback();});
 
   this->client_ptr_ = rclcpp_action::create_client<NavigateThroughPoses>(
@@ -139,7 +164,8 @@ WaypointPublisher::WaypointPublisher()
   // Create a timer to periodically republish the waypoint array for
   // visualization
   waypoint_array_timer_ = this->create_wall_timer(
-    std::chrono::seconds(5), [this]() {publish_waypoint_array();});
+    std::chrono::seconds(waypoint_array_publish_period_s_),
+    [this]() {publish_waypoint_array();});
 
   // to start from zero at first iteration
   current_pose_index_ = -number_of_waypoints_;
@@ -198,12 +224,16 @@ void WaypointPublisher::publish_waypoints()
   // Find nearest waypoint with matching orientation
   int nearest_index = find_nearest_waypoint_with_orientation(robot_pose);
   if (nearest_index >= 0) {
-    current_pose_index_ = nearest_index;
+    // Apply waypoint_advance_offset to skip the waypoint that was just passed
+    int original_index = nearest_index;
+    current_pose_index_ =
+      (nearest_index + waypoint_advance_offset_) %
+      static_cast<int>(poses_.size());
     RCLCPP_INFO(
       this->get_logger(),
-      "Selected nearest waypoint with matching orientation: %d "
-      "(x=%.2f, y=%.2f)",
-      current_pose_index_,
+      "Selected waypoint: nearest=%d, after offset=%d "
+      "(offset=%d, x=%.2f, y=%.2f)",
+      original_index, current_pose_index_, waypoint_advance_offset_,
       poses_[current_pose_index_].pose.position.x,
       poses_[current_pose_index_].pose.position.y);
   } else {

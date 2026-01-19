@@ -180,9 +180,11 @@ def generate_launch_description():
         'config_navigation_control.rviz'
     )
     default_default_bt_xml_filename_file = os.path.join(
-        get_package_share_directory('nav2_bt_navigator'),
+        auna_common_path,
+        'config',
+        'nav2',
         'behavior_trees',
-        'navigate_w_replanning_and_recovery.xml'
+        'navigate_through_poses_w_replanning_and_recovery.xml'
     )
 
     # Launch Arguments
