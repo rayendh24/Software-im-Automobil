@@ -104,7 +104,18 @@ WaypointPublisher::WaypointPublisher()
         position["z"].as<double>(0.0);    // Default to 0.0 if not specified
 
       // Parse orientation
-      if (waypoint_node["orientation"]) {
+      if (waypoint_node["yaw_degrees"]) {
+        // New format: simple degrees-based orientation
+        double yaw_degrees = waypoint_node["yaw_degrees"].as<double>();
+        double yaw_radians = yaw_degrees * M_PI / 180.0;
+        tf2::Quaternion q;
+        q.setRPY(0.0, 0.0, yaw_radians);
+        pose.pose.orientation.x = q.x();
+        pose.pose.orientation.y = q.y();
+        pose.pose.orientation.z = q.z();
+        pose.pose.orientation.w = q.w();
+      } else if (waypoint_node["orientation"]) {
+        // Legacy format: quaternion-based orientation
         const auto & orientation = waypoint_node["orientation"];
 
         // Check if all required orientation components are present
