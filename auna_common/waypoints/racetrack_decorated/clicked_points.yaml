@@ -1,0 +1,520 @@
+header:
+  stamp:
+    sec: 101
+    nanosec: 400000000
+  frame_id: map
+point:
+  x: 1.5723587274551392
+  y: -0.2776942551136017
+  z: 0.002471923828125
+---
+header:
+  stamp:
+    sec: 106
+    nanosec: 400000000
+  frame_id: map
+point:
+  x: 4.102468490600586
+  y: -0.33010417222976685
+  z: 0.002471923828125
+---
+header:
+  stamp:
+    sec: 111
+    nanosec: 700000000
+  frame_id: map
+point:
+  x: 6.449581623077393
+  y: -0.2271217256784439
+  z: -0.0013427734375
+---
+header:
+  stamp:
+    sec: 116
+    nanosec: 200000000
+  frame_id: map
+point:
+  x: 8.81046199798584
+  y: 0.46342912316322327
+  z: 0.002471923828125
+---
+header:
+  stamp:
+    sec: 119
+    nanosec: 0
+  frame_id: map
+point:
+  x: 10.061288833618164
+  y: 1.3858288526535034
+  z: -0.0013427734375
+---
+header:
+  stamp:
+    sec: 122
+    nanosec: 600000000
+  frame_id: map
+point:
+  x: 11.009450912475586
+  y: 2.9136404991149902
+  z: 0.002532958984375
+---
+header:
+  stamp:
+    sec: 127
+    nanosec: 0
+  frame_id: map
+point:
+  x: 11.33151912689209
+  y: 4.025425434112549
+  z: -0.001434326171875
+---
+header:
+  stamp:
+    sec: 131
+    nanosec: 600000000
+  frame_id: map
+point:
+  x: 11.508296966552734
+  y: 5.79016637802124
+  z: -0.0013427734375
+---
+header:
+  stamp:
+    sec: 134
+    nanosec: 400000000
+  frame_id: map
+point:
+  x: 11.610223770141602
+  y: 8.028192520141602
+  z: 0.002532958984375
+---
+header:
+  stamp:
+    sec: 139
+    nanosec: 300000000
+  frame_id: map
+point:
+  x: 11.595192909240723
+  y: 10.535555839538574
+  z: -0.005340576171875
+---
+header:
+  stamp:
+    sec: 145
+    nanosec: 0
+  frame_id: map
+point:
+  x: 11.51513957977295
+  y: 12.86121654510498
+  z: -0.001434326171875
+---
+header:
+  stamp:
+    sec: 149
+    nanosec: 500000000
+  frame_id: map
+point:
+  x: 10.639891624450684
+  y: 14.000223159790039
+  z: -0.0013427734375
+---
+header:
+  stamp:
+    sec: 153
+    nanosec: 800000000
+  frame_id: map
+point:
+  x: 9.813525199890137
+  y: 14.891461372375488
+  z: -0.0013427734375
+---
+header:
+  stamp:
+    sec: 157
+    nanosec: 700000000
+  frame_id: map
+point:
+  x: 9.058279991149902
+  y: 15.557857513427734
+  z: -0.005340576171875
+---
+header:
+  stamp:
+    sec: 161
+    nanosec: 700000000
+  frame_id: map
+point:
+  x: 6.457387447357178
+  y: 15.81252384185791
+  z: 0.002532958984375
+---
+header:
+  stamp:
+    sec: 164
+    nanosec: 0
+  frame_id: map
+point:
+  x: 3.677900791168213
+  y: 15.928964614868164
+  z: 0.002532958984375
+---
+header:
+  stamp:
+    sec: 166
+    nanosec: 700000000
+  frame_id: map
+point:
+  x: -0.026612980291247368
+  y: 15.986348152160645
+  z: 0.002532958984375
+---
+header:
+  stamp:
+    sec: 171
+    nanosec: 500000000
+  frame_id: map
+point:
+  x: -1.651224136352539
+  y: 15.894204139709473
+  z: -0.005340576171875
+---
+header:
+  stamp:
+    sec: 175
+    nanosec: 200000000
+  frame_id: map
+point:
+  x: -2.4043118953704834
+  y: 14.9114990234375
+  z: 0.002532958984375
+---
+header:
+  stamp:
+    sec: 178
+    nanosec: 300000000
+  frame_id: map
+point:
+  x: -2.4719254970550537
+  y: 13.396896362304688
+  z: 0.002532958984375
+---
+header:
+  stamp:
+    sec: 181
+    nanosec: 600000000
+  frame_id: map
+point:
+  x: -2.416943073272705
+  y: 12.742586135864258
+  z: 0.002532958984375
+---
+header:
+  stamp:
+    sec: 184
+    nanosec: 400000000
+  frame_id: map
+point:
+  x: -1.3685224056243896
+  y: 12.103178024291992
+  z: -0.0013427734375
+---
+header:
+  stamp:
+    sec: 186
+    nanosec: 700000000
+  frame_id: map
+point:
+  x: 0.6682558655738831
+  y: 11.817456245422363
+  z: -0.005340576171875
+---
+header:
+  stamp:
+    sec: 190
+    nanosec: 100000000
+  frame_id: map
+point:
+  x: 3.408684015274048
+  y: 11.293794631958008
+  z: -0.005340576171875
+---
+header:
+  stamp:
+    sec: 192
+    nanosec: 600000000
+  frame_id: map
+point:
+  x: 4.8100080490112305
+  y: 9.710862159729004
+  z: -0.005340576171875
+---
+header:
+  stamp:
+    sec: 195
+    nanosec: 0
+  frame_id: map
+point:
+  x: 4.921665668487549
+  y: 8.289312362670898
+  z: 0.002532958984375
+---
+header:
+  stamp:
+    sec: 197
+    nanosec: 400000000
+  frame_id: map
+point:
+  x: 4.492802143096924
+  y: 6.769289016723633
+  z: -0.001434326171875
+---
+header:
+  stamp:
+    sec: 199
+    nanosec: 900000000
+  frame_id: map
+point:
+  x: 3.7653417587280273
+  y: 5.583650588989258
+  z: 0.002532958984375
+---
+header:
+  stamp:
+    sec: 203
+    nanosec: 100000000
+  frame_id: map
+point:
+  x: 2.1142075061798096
+  y: 4.248610496520996
+  z: -0.001434326171875
+---
+header:
+  stamp:
+    sec: 206
+    nanosec: 700000000
+  frame_id: map
+point:
+  x: -0.22748367488384247
+  y: 3.784257411956787
+  z: -0.0013427734375
+---
+header:
+  stamp:
+    sec: 210
+    nanosec: 300000000
+  frame_id: map
+point:
+  x: -2.6558837890625
+  y: 4.583691120147705
+  z: -0.0013427734375
+---
+header:
+  stamp:
+    sec: 215
+    nanosec: 400000000
+  frame_id: map
+point:
+  x: -5.28896427154541
+  y: 6.984008312225342
+  z: -0.001434326171875
+---
+header:
+  stamp:
+    sec: 218
+    nanosec: 200000000
+  frame_id: map
+point:
+  x: -7.053231716156006
+  y: 8.67444896697998
+  z: -0.001434326171875
+---
+header:
+  stamp:
+    sec: 221
+    nanosec: 0
+  frame_id: map
+point:
+  x: -9.301806449890137
+  y: 11.03535270690918
+  z: -0.001434326171875
+---
+header:
+  stamp:
+    sec: 223
+    nanosec: 700000000
+  frame_id: map
+point:
+  x: -11.616081237792969
+  y: 13.259723663330078
+  z: -0.001434326171875
+---
+header:
+  stamp:
+    sec: 225
+    nanosec: 900000000
+  frame_id: map
+point:
+  x: -13.331466674804688
+  y: 14.702398300170898
+  z: -0.001434326171875
+---
+header:
+  stamp:
+    sec: 228
+    nanosec: 700000000
+  frame_id: map
+point:
+  x: -15.081167221069336
+  y: 15.421650886535645
+  z: -0.001434326171875
+---
+header:
+  stamp:
+    sec: 232
+    nanosec: 800000000
+  frame_id: map
+point:
+  x: -17.179241180419922
+  y: 15.277225494384766
+  z: -0.0013427734375
+---
+header:
+  stamp:
+    sec: 235
+    nanosec: 100000000
+  frame_id: map
+point:
+  x: -18.494075775146484
+  y: 14.105364799499512
+  z: -0.0013427734375
+---
+header:
+  stamp:
+    sec: 237
+    nanosec: 300000000
+  frame_id: map
+point:
+  x: -18.94585418701172
+  y: 12.607588768005371
+  z: -0.001434326171875
+---
+header:
+  stamp:
+    sec: 240
+    nanosec: 500000000
+  frame_id: map
+point:
+  x: -18.847963333129883
+  y: 10.598468780517578
+  z: -0.001434326171875
+---
+header:
+  stamp:
+    sec: 242
+    nanosec: 800000000
+  frame_id: map
+point:
+  x: -18.20379638671875
+  y: 8.303861618041992
+  z: 0.002532958984375
+---
+header:
+  stamp:
+    sec: 246
+    nanosec: 400000000
+  frame_id: map
+point:
+  x: -17.907108306884766
+  y: 6.591405868530273
+  z: -0.001434326171875
+---
+header:
+  stamp:
+    sec: 249
+    nanosec: 300000000
+  frame_id: map
+point:
+  x: -17.673749923706055
+  y: 4.584316730499268
+  z: -0.001434326171875
+---
+header:
+  stamp:
+    sec: 252
+    nanosec: 600000000
+  frame_id: map
+point:
+  x: -16.901906967163086
+  y: 2.8112149238586426
+  z: -0.001434326171875
+---
+header:
+  stamp:
+    sec: 255
+    nanosec: 400000000
+  frame_id: map
+point:
+  x: -15.86962604522705
+  y: 1.7423374652862549
+  z: -0.001434326171875
+---
+header:
+  stamp:
+    sec: 258
+    nanosec: 400000000
+  frame_id: map
+point:
+  x: -14.230446815490723
+  y: 0.8632919788360596
+  z: -0.0013427734375
+---
+header:
+  stamp:
+    sec: 262
+    nanosec: 0
+  frame_id: map
+point:
+  x: -11.402752876281738
+  y: 0.5442559719085693
+  z: -0.001434326171875
+---
+header:
+  stamp:
+    sec: 265
+    nanosec: 0
+  frame_id: map
+point:
+  x: -9.167176246643066
+  y: 0.5552009344100952
+  z: -0.001434326171875
+---
+header:
+  stamp:
+    sec: 268
+    nanosec: 900000000
+  frame_id: map
+point:
+  x: -6.717893123626709
+  y: -0.13096550107002258
+  z: -0.001434326171875
+---
+header:
+  stamp:
+    sec: 273
+    nanosec: 0
+  frame_id: map
+point:
+  x: -4.457027435302734
+  y: -0.3003683388233185
+  z: -0.001434326171875
+---
+header:
+  stamp:
+    sec: 278
+    nanosec: 600000000
+  frame_id: map
+point:
+  x: -1.0022296905517578
+  y: -0.27113357186317444
+  z: -0.001434326171875
+---
