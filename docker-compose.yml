@@ -405,6 +405,27 @@ services:
     profiles: ["listener"]
 
   #==============================================================================
+  # PHYSICAL CAR SERVICES
+  #==============================================================================
+  physical_car:
+    <<: *physical-base
+    build:
+      <<: *build-auna
+      args:
+        - PACKAGE_NAMES=${PHYSICAL_CAR_PACKAGES}
+    image: physical_car:latest
+    container_name: physical_car
+    command:
+      [
+        "ros2",
+        "launch",
+        "auna_physical_car",
+        "physical_car.launch.py",
+        "use_sim_time:=false",
+      ]
+    profiles: ["physical_car"]
+
+  #==============================================================================
   # TF2 TOOLS
   #==============================================================================
   tf2_trees:
