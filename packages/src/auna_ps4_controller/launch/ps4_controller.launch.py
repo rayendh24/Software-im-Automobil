@@ -17,13 +17,8 @@ def generate_launch_description():
     """
 
     # Get environment variables
-    robot_namespace = os.environ.get('ROBOT_NAMESPACE', 'auna')
     robot_index = os.environ.get('ROBOT_INDEX', '0')
-
-    if robot_namespace == '':
-        namespace = ''
-    else:
-        namespace = f'{robot_namespace}{robot_index}'
+    namespace = f'robot{robot_index}'
 
     # Launch arguments
     joy_device = LaunchConfiguration('joy_device')

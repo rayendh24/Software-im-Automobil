@@ -11,7 +11,7 @@
       type: topic
       interface_type: ackermann_msgs/msg/AckermannDriveStamped
       topic_name: cmd_vel/ps4
-      deadman_buttons: [6]  # R2 button
+      deadman_buttons: [6]  # L2 button
       axis_mappings:
         drive-speed:
           axis: 4    # Left stick vertical
@@ -44,34 +44,34 @@
     toggle_cmd_vel_source_ps4:
       type: service
       interface_type: auna_msgs/srv/SetString
-      service_name: /toggle_cmd_vel_source
+      service_name: /robot0/toggle_cmd_vel_source
       service_request:
-        data: "/ps4"
+        data: "ps4"
       buttons: [3]  # Square button (left)
 
     # Toggle command velocity source - Off
     toggle_cmd_vel_source_off:
       type: service
       interface_type: auna_msgs/srv/SetString
-      service_name: /toggle_cmd_vel_source
+      service_name: /robot0/toggle_cmd_vel_source
       service_request:
         data: "OFF"
       buttons: [1]  # Circle button (right)
 
     # Toggle command velocity source - Off
-    toggle_cmd_vel_source_nav:
+    toggle_cmd_vel_source_teleop:
       type: service
       interface_type: auna_msgs/srv/SetString
-      service_name: /toggle_cmd_vel_source
+      service_name: /robot0/toggle_cmd_vel_source
       service_request:
-        data: "/controller/drive"
-      buttons: [2]
+        data: "teleop"
+      buttons: [2]  # Triangle button (top)
 
     # Toggle command velocity source - Off
     toggle_cmd_vel_source_nav:
       type: service
       interface_type: auna_msgs/srv/SetString
-      service_name: /toggle_cmd_vel_source
+      service_name: /robot0/toggle_cmd_vel_source
       service_request:
-        data: "/teleop"
-      buttons: [0]
+        data: "nav2"
+      buttons: [0]  # Cross button (bottom)
