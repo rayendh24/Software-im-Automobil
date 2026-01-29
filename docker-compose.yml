@@ -425,6 +425,24 @@ services:
       ]
     profiles: ["physical_car"]
 
+  ps4_controller:
+    <<: *physical-base
+    build:
+      <<: *build-auna
+      args:
+        - PACKAGE_NAMES=${PS4_CONTROLLER_PACKAGES}
+    image: ps4_controller:latest
+    container_name: ps4_controller
+    command:
+      [
+        "ros2",
+        "launch",
+        "auna_ps4_controller",
+        "ps4_controller.launch.py",
+        "use_sim_time:=false",
+      ]
+    profiles: ["ps4_controller"]
+
   #==============================================================================
   # TF2 TOOLS
   #==============================================================================

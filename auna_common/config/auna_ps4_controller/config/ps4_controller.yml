@@ -1,0 +1,77 @@
+/**/joy_node:
+  ros__parameters:
+    device: "/dev/input/ps4-controller"
+    deadzone: 0.05
+    autorepeat_rate: 20.0
+
+/**/joy_teleop:
+  ros__parameters:
+  # Manual control topic publishing
+    manual_control:
+      type: topic
+      interface_type: ackermann_msgs/msg/AckermannDriveStamped
+      topic_name: cmd_vel/ps4
+      deadman_buttons: [6]  # R2 button
+      axis_mappings:
+        drive-speed:
+          axis: 4    # Left stick vertical
+          scale: 1.5
+          offset: 0.0
+        drive-steering_angle:
+          axis: 0    # Left stick horizontal
+          scale: 1.0
+          offset: 0.0
+
+    # Emergency stop service
+    trigger_emergency_stop:
+      type: service
+      interface_type: std_srvs/srv/SetBool
+      service_name: /trigger_emergency_stop
+      service_request:
+        data: true
+      buttons: [9]  # Options button
+
+    # Release emergency stop service
+    release_emergency_stop:
+      type: service
+      interface_type: std_srvs/srv/SetBool
+      service_name: /trigger_emergency_stop
+      service_request:
+        data: false
+      buttons: [8]  # Share button
+
+    # Toggle command velocity source - PS4
+    toggle_cmd_vel_source_ps4:
+      type: service
+      interface_type: auna_msgs/srv/SetString
+      service_name: /toggle_cmd_vel_source
+      service_request:
+        data: "/ps4"
+      buttons: [3]  # Square button (left)
+
+    # Toggle command velocity source - Off
+    toggle_cmd_vel_source_off:
+      type: service
+      interface_type: auna_msgs/srv/SetString
+      service_name: /toggle_cmd_vel_source
+      service_request:
+        data: "OFF"
+      buttons: [1]  # Circle button (right)
+
+    # Toggle command velocity source - Off
+    toggle_cmd_vel_source_nav:
+      type: service
+      interface_type: auna_msgs/srv/SetString
+      service_name: /toggle_cmd_vel_source
+      service_request:
+        data: "/controller/drive"
+      buttons: [2]
+
+    # Toggle command velocity source - Off
+    toggle_cmd_vel_source_nav:
+      type: service
+      interface_type: auna_msgs/srv/SetString
+      service_name: /toggle_cmd_vel_source
+      service_request:
+        data: "/teleop"
+      buttons: [0]
