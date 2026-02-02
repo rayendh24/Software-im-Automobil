@@ -1,0 +1,97 @@
+---
+- name: Configure Remote Desktop Development Environment
+  hosts: localhost
+  become: yes
+  tasks:
+    - name: Ensure /etc/systemd/timesyncd.conf.d directory exists
+      file:
+        path: /etc/systemd/timesyncd.conf.d
+        state: directory
+        mode: "0755"
+
+    - name: Add /etc/systemd/timesyncd.conf.d/irb.conf
+      copy:
+        dest: /etc/systemd/timesyncd.conf.d/irb.conf
+        content: |
+          [Time]
+          NTP=timehost.cs.tu-dortmund.de
+          FallbackNTP=0.pool.ntp.org,1.pool.ntp.org,2.pool.ntp.org,3.pool.ntp.org
+        mode: "0644"
+
+    - name: Add user to input group
+      user:
+        name: "{{ lookup('env', 'USER') }}"
+        groups: input
+        append: yes
+
+    - name: Add vscode user to input group
+      user:
+        name: "vscode"
+        groups: input
+        append: yes
+
+    - name: Install Bluetooth packages for PS4 controller
+      apt:
+        name:
+          - bluetooth
+          - bluez
+          - bluez-tools
+        state: present
+        update_cache: yes
+
+    - name: Ensure Bluetooth service is enabled and started
+      systemd:
+        name: bluetooth
+        enabled: yes
+        state: started
+
+    - name: Create udev rules directory
+      file:
+        path: /etc/udev/rules.d
+        state: directory
+        mode: "0755"
+
+    - name: Add PS4 controller udev rule
+      copy:
+        content: 'KERNEL=="js*", ATTRS{idVendor}=="054c", ATTRS{idProduct}=="09cc", MODE="0666", GROUP="input", SYMLINK+="input/ps4_controller"'
+        dest: /etc/udev/rules.d/99-ps4.rules
+        mode: "0644"
+
+    - name: Reload udev rules
+      command: udevadm control --reload-rules
+
+    - name: Trigger udev rules
+      command: udevadm trigger
+
+    - name: Display PS4 controller pairing instructions
+      debug:
+        msg: |
+          ============================================================
+          PS4 Controller Bluetooth Pairing Instructions:
+          ============================================================
+          1. Open Bluetooth manager:
+             $ bluetoothctl
+          
+          2. Enable Bluetooth scanning:
+             [bluetooth]# power on
+             [bluetooth]# agent on
+             [bluetooth]# default-agent
+             [bluetooth]# scan on
+          
+          3. Put PS4 controller in pairing mode:
+             - Hold SHARE button + PS button for 3-5 seconds
+             - Light bar will flash white rapidly
+          
+          4. Find the controller MAC address (e.g., XX:XX:XX:XX:XX:XX)
+             [bluetooth]# devices
+          
+          5. Pair and trust the controller:
+             [bluetooth]# pair XX:XX:XX:XX:XX:XX
+             [bluetooth]# trust XX:XX:XX:XX:XX:XX
+             [bluetooth]# connect XX:XX:XX:XX:XX:XX
+          
+          6. Exit bluetoothctl:
+             [bluetooth]# quit
+          
+          The controller should now auto-connect when turned on.
+          ============================================================

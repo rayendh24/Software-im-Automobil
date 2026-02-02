@@ -44,11 +44,26 @@
         groups: dialout,input
         append: yes
 
-    - name: Add user to dialout and input groups
+    - name: Add vscode user to dialout and input groups
       user:
         name: "vscode"
         groups: dialout,input
         append: yes
+
+    - name: Install Bluetooth packages for PS4 controller
+      apt:
+        name:
+          - bluetooth
+          - bluez
+          - bluez-tools
+        state: present
+        update_cache: yes
+
+    - name: Ensure Bluetooth service is enabled and started
+      systemd:
+        name: bluetooth
+        enabled: yes
+        state: started
 
     - name: Create udev rules directory
       file:
@@ -79,3 +94,36 @@
 
     - name: Trigger udev rules
       command: udevadm trigger
+
+    - name: Display PS4 controller pairing instructions
+      debug:
+        msg: |
+          ============================================================
+          PS4 Controller Bluetooth Pairing Instructions:
+          ============================================================
+          1. Open Bluetooth manager:
+             $ bluetoothctl
+          
+          2. Enable Bluetooth scanning:
+             [bluetooth]# power on
+             [bluetooth]# agent on
+             [bluetooth]# default-agent
+             [bluetooth]# scan on
+          
+          3. Put PS4 controller in pairing mode:
+             - Hold SHARE button + PS button for 3-5 seconds
+             - Light bar will flash white rapidly
+          
+          4. Find the controller MAC address (e.g., XX:XX:XX:XX:XX:XX)
+             [bluetooth]# devices
+          
+          5. Pair and trust the controller:
+             [bluetooth]# pair XX:XX:XX:XX:XX:XX
+             [bluetooth]# trust XX:XX:XX:XX:XX:XX
+             [bluetooth]# connect XX:XX:XX:XX:XX:XX
+          
+          6. Exit bluetoothctl:
+             [bluetooth]# quit
+          
+          The controller should now auto-connect when turned on.
+          ============================================================
