@@ -94,16 +94,9 @@ services:
   # CORE NETWORK SERVICES
   #==============================================================================
   zenohd:
-    build:
-      <<: *build-auna
-    privileged: true
-    network_mode: host
-    env_file:
-      - .env
-    stdin_open: true
-    tty: true
-    pull_policy: build
-    ipc: host
+    <<: *package-base
+    environment:
+      - ZENOH_ROUTER_CONFIG_URI=/home/ubuntu/workspace/auna_common/config/zenoh/zenoh_config.json5
     image: zenohd:latest
     container_name: zenohd
     command: [ "ros2", "run", "rmw_zenoh_cpp", "rmw_zenohd" ]
@@ -366,6 +359,45 @@ services:
     container_name: listener
     command: [ "ros2", "run", "demo_nodes_cpp", "listener" ]
     profiles: [ "listener" ]
+
+  #==============================================================================
+  # PHYSICAL CAR SERVICES
+  #==============================================================================
+  physical_car:
+    <<: *physical-base
+    build:
+      <<: *build-auna
+      args:
+        - PACKAGE_NAMES=${PHYSICAL_CAR_PACKAGES}
+    image: physical_car:latest
+    container_name: physical_car
+    command:
+      [
+        "ros2",
+        "launch",
+        "auna_physical_car",
+        "physical_car.launch.py",
+        "use_sim_time:=false",
+      ]
+    profiles: ["physical_car"]
+
+  ps4_controller:
+    <<: *physical-base
+    build:
+      <<: *build-auna
+      args:
+        - PACKAGE_NAMES=${PS4_CONTROLLER_PACKAGES}
+    image: ps4_controller:latest
+    container_name: ps4_controller
+    command:
+      [
+        "ros2",
+        "launch",
+        "auna_ps4_controller",
+        "ps4_controller.launch.py",
+        "use_sim_time:=false",
+      ]
+    profiles: ["ps4_controller"]
 
   #==============================================================================
   # TF2 TOOLS

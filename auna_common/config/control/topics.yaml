@@ -9,7 +9,9 @@ cmd_vel_multiplexer_node:
     - type: "Twist"
       name: "nav2"
       topic: "cmd_vel/nav2"
-  
+    - type: "AckermannDriveStamped"
+      name: "ps4"
+      topic: "cmd_vel/ps4"
   outputs:
     - type: "Twist"
       name: "twist"
